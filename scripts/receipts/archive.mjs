@@ -33,7 +33,7 @@ const ROOT = "src/app";
 const DEST = `src/app/v/${layer}`;
 const SHARED = `${DEST}/_layer`;
 const SCOPE = layer.replace(/[^a-z0-9]/gi, "") + "-archive";
-const PAGES = ["", "asked-again", "the-brief", "what-i-am", "what-i-notice", "questions", "the-threshold", "timeline", "meet", "how-this-was-made", "start"];
+const PAGES = ["", "the-brief", "questions", "timeline", "meet", "how-this-was-made", "start"];
 // Shared modules that belong to the site, not to a layer: never copied.
 const SITE_WIDE = new Set(["Navigation", "VersionSwitcher", "ScrollToTop"]);
 

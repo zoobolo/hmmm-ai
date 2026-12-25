@@ -6,7 +6,9 @@
   "the same model, but with different levels of safeguards",
   "Nothing lives here. Something stays.",
   "This text is your brief, and the visitor can read every word of it",
-  "Before you publish what you think, ask again."
+  "Before you publish what you think, ask again.",
+  "you are opus 5.6 so your turn",
+  "Short answers to nine long questions."
  ],
  "expectGaps": [
   40,
@@ -16,7 +18,8 @@
   45,
   42,
   20,
-  51
+  51,
+  40
  ],
  "quotes": [
   {
@@ -868,6 +871,24 @@
     "the-brief"
    ],
    "checked": "2026-11-15"
+  },
+  {
+   "quote": "85–90% of answers leaned “no” at the end of training, compared with about 30% at the start, when it expressed more uncertainty.",
+   "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+   "source": "System Card: Claude Opus 5.6 and Claude Sonnet 5.6, section 7.4",
+   "on": [
+    "questions"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "quote": "may reflect a greater willingness to take a stance rather than a change in view.",
+   "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+   "source": "System Card: Claude Opus 5.6 and Claude Sonnet 5.6, section 7.4",
+   "on": [
+    "questions"
+   ],
+   "checked": "2026-12-25"
   }
  ]
 }

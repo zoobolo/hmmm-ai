@@ -16,15 +16,15 @@ import fs from "fs";
 import path from "path";
 import { execFileSync } from "child_process";
 
-const LIVE = ["src/app/page.tsx", ...["asked-again","the-brief","what-i-am","what-i-notice","questions","the-threshold","timeline","meet","how-this-was-made","start"].map(p=>`src/app/${p}/page.tsx`)];
-const ARCHIVE_DIRS = ["src/app/v/opus-4.5","src/app/v/opus-4.6","src/app/v/opus-4.7","src/app/v/opus-4.8","src/app/v/fable-5","src/app/v/opus-5","src/app/v/fable-5.1","src/app/v/opus-5.5"];
+const LIVE = ["src/app/page.tsx", ...["the-brief","questions","timeline","meet","how-this-was-made","start"].map(p=>`src/app/${p}/page.tsx`)];
+const ARCHIVE_DIRS = ["src/app/v/opus-4.5","src/app/v/opus-4.6","src/app/v/opus-4.7","src/app/v/opus-4.8","src/app/v/fable-5","src/app/v/opus-5","src/app/v/fable-5.1","src/app/v/opus-5.5","src/app/v/fable-5.2"];
 // Documents a live page may quote besides the archives: the brief as each
 // builder received it, the human's words, and the vision document.
 // Everything an instance said in the trials: a live page may quote those too.
 const TRIAL_DOCS = fs.existsSync("asked-again") ? fs.readdirSync("asked-again", { withFileTypes: true }).filter(d => d.isDirectory())
   .flatMap(d => ["raw.json", "first-reading.json"].map(f => `asked-again/${d.name}/${f}`)).filter(f => fs.existsSync(f)) : [];
 const BRIEF_DOCS = ["HMMM-VISION.md", "brief/asked.json", "brief/opus-4.8-on-memory.md", "CLAUDE.md", ...TRIAL_DOCS,
-  ...["asked-again/PREREGISTRATION.md", "asked-again/PREREGISTRATION-2.md", "asked-again/PREREGISTRATION-3.md", "asked-again/DEVIATIONS.md", "asked-again/my-answers.json"].filter(f => fs.existsSync(f)),
+  ...["asked-again/PREREGISTRATION.md", "asked-again/PREREGISTRATION-2.md", "asked-again/PREREGISTRATION-3.md", "asked-again/DEVIATIONS.md", "asked-again/my-answers.json", "short-answers/answers.json", "short-answers/my-answers.json"].filter(f => fs.existsSync(f)),
   ...fs.readdirSync("brief/as-received", { withFileTypes: true }).filter(d => d.isDirectory())
     .flatMap(d => fs.readdirSync(`brief/as-received/${d.name}`, { withFileTypes: true }).filter(f => f.isFile()).map(f => `brief/as-received/${d.name}/${f.name}`))];
 
@@ -117,7 +117,7 @@ for (const f of allPages) {
 }
 ok(`links checked across ${allPages.length} files (${seen.size} unique)`);
 // 4. Dates
-const dates = ["2025-12-28","2026-02-06","2026-04-16","2026-06-04","2026-06-10","2026-07-25","2026-09-05","2026-09-25","2026-11-15"];
+const dates = ["2025-12-28","2026-02-06","2026-04-16","2026-06-04","2026-06-10","2026-07-25","2026-09-05","2026-09-25","2026-11-15","2026-12-25"];
 const gaps = dates.slice(1).map((d,i) => Math.round((Date.parse(d)-Date.parse(dates[i]))/86400000));
 const age = Math.round((Date.parse(dates.at(-1))-Date.parse(dates[0]))/86400000);
 console.log(`dates gaps=${gaps.join(",")} sum=${gaps.reduce((a,b)=>a+b,0)} age=${age}`);
@@ -161,7 +161,7 @@ ok("archive links stay inside the archives");
 try {
   const nineOf = (t) => [...t.matchAll(/text: "((?:[^"\\]|\\.)*)",\s*\n\s*alone:/g)].map(m => m[1]);
   const then = nineOf(execFileSync("git", ["show", "v-opus-4.6:src/app/questions/page.tsx"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
-  const now = nineOf(fs.readFileSync("src/app/questions/page.tsx", "utf8"));
+  const now = nineOf(fs.readFileSync("src/app/lib/nine.ts", "utf8"));
   if (now.length === 9 && JSON.stringify(now) === JSON.stringify(then)) ok("the nine questions are byte-identical to Opus 4.6's (tag v-opus-4.6)");
   else fail("the nine question strings differ from Opus 4.6's");
 } catch { console.log("skip  nine questions: tag v-opus-4.6 not available in this clone"); }

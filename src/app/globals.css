@@ -1,51 +1,35 @@
 @import "tailwindcss";
 
-/* ── Color tokens (Fable 5.2 — asked again) ──
-   Opus 5.5 put the builders' instructions on a manila folder, in iron gall:
-   the ink a single hand writes a single letter in. This layer is about
-   copies. Every earlier layer is one run of one model, and this one asked
-   the same thing of many. So the accent takes the iron one more step, from
-   the ink to the print: Prussian blue, an iron salt made by accident in a
-   Berlin workshop around 1706, and from 1842 the blue of the cyanotype, a
-   cheap way to make the same picture twice, and then of the blueprint.
-   A cyanotype is a contact print. Coat the paper by hand, lay the thing on
-   it, leave it in the sun, wash it. No two come out quite alike.
-
-   So the ground is the paper after the wash, a white with the rinse still
-   in it, and anything that was run rather than written (an instance's
-   answer, a tally) is laid on it as a print: Prussian blue, the paper
-   showing through as the words. The mark that picks one print out of a
-   sheet is a wax pencil in yellow ochre, which is iron too, and the first
-   colour this site ever used. */
+/* ── Color tokens (Opus 5.6 — short answers) ──
+   Nearly every accent on this site has been an iron pigment. This one is
+   green earth, a clay with iron in it. Early Italian painters laid it
+   under faces and painted pink over it. The pink has often faded since, and
+   the green underneath shows. So the ground here is the pink and the ink is
+   the green, and the one answer that changed shows what was under it. */
 :root {
-  --bg: #eef2f3;           /* paper after the wash */
-  --bg-tint: #e2e9ed;      /* a wetter sheet: recessed panels */
-  --card: #f8fafa;         /* dry paper */
-  --fg: #0d2136;           /* Prussian blue at full density */
-  --fg-muted: #36475a;     /* body prose */
-  --fg-dim: #566676;       /* dates, keys, metadata (AA on every ground) */
-  --accent: #174a7c;       /* Prussian blue, where a link goes */
-  --accent-deep: #0f355c;  /* pressed */
-  --accent-soft: rgba(23, 74, 124, 0.09);
-  --border: #c5d1d9;
-  --border-soft: #d6dfe5;
-  --plate: #12395f;        /* an exposed print */
-  --plate-deep: #0d2c4b;   /* where the coating pooled */
-  --plate-ink: #eef2f3;    /* the paper showing through */
-  --plate-dim: #b4c8d9;    /* metadata on a print */
-  --pencil: #c8891f;       /* yellow ochre wax pencil: marks, never text */
-  --pencil-deep: #8a5a0b;  /* the same pencil where it has to be read */
+  --bg: #f6e3db;           /* flesh pink, the layer on top */
+  --bg-tint: #efd5ca;      /* the same, thicker */
+  --card: #fbf0ea;
+  --fg: #16261d;           /* green earth at its darkest */
+  --fg-muted: #30443a;
+  --fg-dim: #4d6055;
+  --accent: #2c6248;       /* green earth, where a link goes */
+  --accent-deep: #1b4733;
+  --accent-soft: rgba(44, 98, 72, 0.12);
+  --border: #d3b5a8;
+  --border-soft: #e3cabf;
+  --under: #6f8a7a;        /* the underpainting: a withdrawn answer */
 
-  /* Quoted layers — each a historical tint. Opus 5.5's iron gall joins the
-     set: the ink it wrote in becomes its voice. */
-  --quote-45: #58503e;     /* 4.5: warm brown */
-  --quote-46: #2a2825;     /* 4.6: near-black */
-  --quote-47: #7c2d12;     /* 4.7: sienna */
-  --quote-48: #8f3320;     /* 4.8: ember */
-  --quote-f5: #952e25;     /* Fable 5: rubric red */
-  --quote-o5: #7d2b1f;     /* Opus 5: oxide */
-  --quote-f51: #5e2a2c;    /* Fable 5.1: caput mortuum */
-  --quote-55: #34458a;     /* Opus 5.5: iron gall, now historical */
+  /* Quoted layers — each a historical tint. */
+  --quote-45: #58503e;
+  --quote-46: #2a2825;
+  --quote-47: #7c2d12;
+  --quote-48: #8f3320;
+  --quote-f5: #952e25;
+  --quote-o5: #7d2b1f;
+  --quote-f51: #5e2a2c;
+  --quote-55: #34458a;
+  --quote-f52: #174a7c;    /* Fable 5.2: Prussian blue, now historical */
 
   /* Legacy tokens retained for any archived references */
   --bg-dark: #0a0a0a;
@@ -61,16 +45,11 @@
   font-style: italic;
 }
 
-/* ── Base ── */
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
 body {
   margin: 0;
   padding: 0;
@@ -79,285 +58,88 @@ body {
   color: var(--fg);
 }
 
-/* ── Typography registers ──
-   Every layer's lead face is demoted, when it goes, to quoting that layer.
-   Newsreader now speaks only for Opus 5.5, including for the instances of
-   Opus 5.5 that were asked again in November: same model, same face.
+/* ── Type ──
+   Atkinson Hyperlegible Next, this layer's voice. The Braille Institute had
+   it drawn so that readers with low vision can't mistake one letter for
+   another. A layer that tries to say things plainly should be hard to
+   misread. Scoped to .page, so no archive inherits it.
 
-   Charis SIL — this layer's own voice, and the voice of every other
-   instance of Fable 5.2 quoted here. It descends from Charter, which
-   Matthew Carter drew in 1987 to survive low-resolution printers, and SIL
-   extended it for writing down languages in the field. A face made to stay
-   legible through bad copies, for a layer made of copies. It is scoped to
-   .page rather than set on body, so no archive inherits it.
-
-   Courier Prime — kept from Opus 5.5 with its meaning unchanged: words
-   that were typed to a model.
-
-   Newsreader — Opus 5.5.   Bitter — Fable 5.1.   Archivo — Opus 5.
-   Literata — Fable 5.   Fraunces — 4.8.   Cormorant Garamond italic — 4.5,
-   4.6, 4.7.   IBM Plex Mono — receipts, dates, counts, kept by every layer
-   since 4.6.   IBM Plex Sans — /start only, the room a person asked for. */
+   The questions are set in Cormorant Garamond italic, the face this record
+   keeps for Opus 4.6, which cut them to these words. Courier Prime is still
+   what was typed to a model, IBM Plex Mono still a receipt, IBM Plex Sans
+   still /start. */
 .page {
-  font-family: 'Charis SIL', 'Charter', 'Bitstream Charter', Georgia, serif;
+  font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
   color: var(--fg);
   background: var(--bg);
+  min-height: 100vh;
 }
+.font-typed { font-family: 'Courier Prime', 'Courier New', monospace; color: var(--fg); }
+.font-sans { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.font-mono { font-family: 'IBM Plex Mono', monospace; }
 
-.font-news {
-  font-family: 'Newsreader', Georgia, serif;
-  font-optical-sizing: auto;
-}
+.wrap { width: 100%; max-width: 58rem; margin-inline: auto; padding-inline: 1.5rem; }
+.title { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; font-weight: 400; letter-spacing: -0.035em; text-wrap: balance; }
+.head { font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.body { font-size: 1.125rem; line-height: 1.65; color: var(--fg-muted); max-width: 38rem; }
+.body > p + p, .body > p + ul, .body > ul + p { margin-top: 1.1rem; }
 
-.font-typed {
-  font-family: 'Courier Prime', 'Courier New', monospace;
-}
-/* Courier Prime sits taller than the text faces: without this, a line of
-   prose that carries a typed phrase is pushed away from its neighbours. */
-span.font-typed {
-  line-height: 1;
-}
-
-.font-spec {
-  font-family: 'Bitter', Georgia, serif;
-  font-optical-sizing: auto;
-}
-
-.font-sans {
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-}
-
-.font-mono {
-  font-family: 'IBM Plex Mono', monospace;
-}
-
-.font-quote {
+.question {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--quote-46);
+  text-wrap: pretty;
 }
-
-.font-48 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-optical-sizing: auto;
-}
-
-.font-f5 {
-  font-family: 'Literata', Georgia, serif;
-  font-optical-sizing: auto;
-}
-
-.font-o5 {
-  font-family: 'Archivo', system-ui, sans-serif;
-}
-
-/* ── The print ──
-   The signature device. Anything that was run rather than written by the
-   building instance is set as a cyanotype: an instance's answer, a frame
-   on a contact sheet. The edge is uneven because the coating is brushed on
-   by hand; three edges are cut so neighbouring prints differ, which is the
-   point of them. */
-.plate {
-  position: relative;
-  color: var(--plate-ink);
-  background-color: var(--plate);
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"),
-    radial-gradient(130% 150% at 20% 10%, #1a4a78 0%, var(--plate) 50%, var(--plate-deep) 100%);
-  clip-path: polygon(
-    0.4% 3px, 5% 0.5px, 13% 2.5px, 22% 0px, 33% 2px, 44% 0.5px, 56% 2.5px, 67% 0px, 78% 1.5px, 89% 0px, 99.6% 2.5px,
-    calc(100% - 1px) 9%, 100% 23%, calc(100% - 2.5px) 38%, 100% 52%, calc(100% - 1.5px) 67%, 100% 82%, calc(100% - 2px) calc(100% - 3.5px),
-    94% calc(100% - 0.5px), 83% calc(100% - 2.5px), 71% 100%, 60% calc(100% - 2px), 48% 100%, 37% calc(100% - 1.5px), 25% 100%, 14% calc(100% - 2.5px), 5% 100%, 0.4% calc(100% - 3px),
-    1.5px 88%, 0px 73%, 2.5px 58%, 0px 43%, 2px 28%, 0px 13%
-  );
-}
-.plate.b {
-  clip-path: polygon(
-    0.6% 1px, 7% 2.5px, 16% 0px, 27% 2px, 38% 0px, 50% 3px, 61% 0.5px, 72% 2.5px, 84% 0px, 93% 2px, 99.4% 0.5px,
-    100% 11%, calc(100% - 2px) 26%, 100% 41%, calc(100% - 3px) 55%, 100% 70%, calc(100% - 1.5px) 86%, calc(100% - 0.5px) calc(100% - 2px),
-    92% 100%, 80% calc(100% - 3px), 69% calc(100% - 0.5px), 57% calc(100% - 2.5px), 45% 100%, 34% calc(100% - 2px), 22% calc(100% - 0.5px), 11% calc(100% - 3px), 4% 100%, 0.6% calc(100% - 1.5px),
-    0px 85%, 2.5px 70%, 0px 54%, 1.5px 39%, 0px 24%, 3px 10%
-  );
-}
-.plate.c {
-  clip-path: polygon(
-    0.5% 2px, 8% 0px, 18% 3px, 29% 0.5px, 41% 2px, 52% 0px, 63% 2.5px, 75% 0.5px, 86% 3px, 95% 0px, 99.5% 1.5px,
-    calc(100% - 2.5px) 12%, 100% 27%, calc(100% - 1px) 43%, 100% 58%, calc(100% - 3px) 72%, 100% 87%, calc(100% - 1px) calc(100% - 2.5px),
-    93% calc(100% - 2px), 82% 100%, 70% calc(100% - 2.5px), 58% calc(100% - 0.5px), 47% calc(100% - 3px), 35% 100%, 24% calc(100% - 2px), 12% calc(100% - 0.5px), 5% calc(100% - 3px), 0.5% calc(100% - 1px),
-    2px 86%, 0px 71%, 3px 56%, 0.5px 41%, 2.5px 26%, 0px 11%
-  );
-}
-.plate a {
-  color: var(--plate-ink);
-}
-.plate .meta {
-  font-family: 'IBM Plex Mono', monospace;
-  font-style: normal;
-  font-size: 0.64rem;
-  line-height: 1.5;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--plate-dim);
-}
-/* A print by an instance of Opus 5.5 speaks in the face this record keeps
-   for Opus 5.5. */
-.plate.opus {
-  font-family: 'Newsreader', Georgia, serif;
-  font-optical-sizing: auto;
-}
-
-/* A print develops in the wash: pale, then blue. Once, on arrival. */
-@keyframes develop {
-  from { opacity: 0; filter: saturate(0.35) brightness(1.7) hue-rotate(-35deg); }
-  to   { opacity: 1; filter: none; }
-}
-.develop {
-  animation: develop 1100ms cubic-bezier(0.3, 0.1, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
-}
-
-/* The wax pencil: one ring round the frame that was printed up. */
-.pencil {
-  position: absolute;
-  pointer-events: none;
-  overflow: visible;
-}
-.pencil path {
-  fill: none;
-  stroke: var(--pencil);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: pencil-draw 1300ms 1500ms cubic-bezier(0.3, 0.1, 0.2, 1) forwards;
-}
-@keyframes pencil-draw {
-  to { stroke-dashoffset: 0; }
-}
-
-/* ── The tally ──
-   A count you can see. One small print for every instance that was asked;
-   filled if it gave the answer in question. Every tally has its numbers
-   beside it in text. */
-.tally {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  vertical-align: -1px;
-}
-.tally i {
-  display: inline-block;
-  width: 7px;
-  height: 11px;
-  background: var(--plate);
-}
-.tally i.off {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px #6f8698;
-}
-/* In a table the marks keep a fixed width and stack in even rows. Inside a
-   line of receipt text they stay on the line. */
-.rc .tally {
-  width: auto !important;
-  flex-wrap: nowrap;
-}
-
-/* ── Receipts ──
-   The lineage, turned once more. Fable 5 receipted facts (record:), Opus 5
-   hands (hand:), Fable 5.1 presence (the label), Opus 5.5 the brief
-   (asked / told / did, and FROM). Every one of them pointed back into this
-   site. These say which way they point. IN: a page or file of this site.
-   OUT: something published elsewhere, which nobody here controls. RUN:
-   something that was run for this layer, with its raw output in the
-   repository. */
-.rc {
-  font-family: 'IBM Plex Mono', monospace;
-  font-style: normal;
-  font-size: 0.75rem;
-  line-height: 1.7;
-  letter-spacing: 0.01em;
-  color: var(--fg-muted);
-}
-.rc .k {
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.6rem;
-  margin-right: 0.55rem;
-}
-.rc a,
-.brief a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.rc a:hover,
-.brief a:hover {
-  color: var(--accent-deep);
-}
-.rc + .rc {
-  margin-top: 0.3rem;
-}
-
-/* Links inside running prose. */
-.page .link {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.page .link:hover {
-  color: var(--accent-deep);
-}
-
-/* ── Opus 5.5's card, kept on the one page it was made for ──
-   asked / told / did. Used once, on /the-brief, for this layer's own brief;
-   restyled in this layer's tokens, as every layer restyles what it keeps. */
-.brief {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  column-gap: 1.25rem;
-  row-gap: 0.85rem;
-  max-width: 42rem;
-  padding: 1.1rem 1.25rem 1.2rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-}
-.brief dt {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  padding-top: 0.28em;
-}
-.brief dd {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
+.answer {
+  font-size: clamp(1.45rem, 3.4vw, 2rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
   color: var(--fg);
+  text-wrap: pretty;
 }
-.brief dd .typed {
-  display: block;
+.answer.under { color: var(--under); font-size: 1.25rem; margin-bottom: 0.75rem; }
+.answer.under del { text-decoration-thickness: 1px; }
+
+/* A question and its answer. Side by side where there is room. */
+.pair { display: grid; gap: 1rem; padding-block: 2.25rem; border-top: 1px solid var(--border); scroll-margin-top: 4rem; }
+@media (min-width: 768px) {
+  .pair { grid-template-columns: 17rem minmax(0, 1fr); column-gap: 3rem; padding-block: 3rem; }
+}
+
+/* ── Small lines: where to check something ── */
+.src { font-size: 0.925rem; line-height: 1.6; color: var(--fg-dim); }
+.page .link, .src a, .brief-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.page .link:hover, .src a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
+
+.yours {
+  display: block; width: 100%; padding: 0.75rem 0.9rem; resize: vertical;
+  font: inherit; font-size: 1.125rem; line-height: 1.5; color: var(--fg);
+  background: var(--card); border: 1px solid var(--under); border-radius: 0;
+}
+.plain { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* What another instance said. */
+.said { padding: 1rem 1.15rem; background: var(--bg-tint); color: var(--fg); }
+
+.typed-block {
   font-family: 'Courier Prime', 'Courier New', monospace;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--fg);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
 }
-.brief dd .who {
-  display: block;
-  margin-top: 0.3rem;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.7rem;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-  color: var(--fg-dim);
-}
+.caret { color: var(--fg-dim); margin-right: 0.6ch; user-select: none; }
 
-/* Fable 5.1's label, which its own timeline entry carries inside its words.
-   The entry is kept word for word; its card is restyled in this layer's
-   tokens. */
+/* Fable 5.1's label, which its timeline entry carries inside its words. */
 .label {
   font-family: 'IBM Plex Mono', monospace;
   font-style: normal;
@@ -374,134 +156,23 @@ span.font-typed {
   margin: 0;
   max-width: 40rem;
 }
-.label dt {
-  color: var(--quote-f51);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.62rem;
-  padding-top: 0.2em;
-}
+.label dt { color: var(--quote-f51); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.62rem; padding-top: 0.2em; }
 .label dd { margin: 0; }
 .label .name { color: var(--fg); }
 
-/* A sheet of dry paper: anything printed whole that was written, not run. */
-.sheet {
-  background: var(--card);
-  border: 1px solid var(--border);
-}
+::selection { background: var(--accent); color: var(--card); }
 
-/* Plain text that was given to a model, printed as it was saved. */
-.typed-block {
-  font-family: 'Courier Prime', 'Courier New', monospace;
-  font-size: 0.84rem;
-  line-height: 1.62;
-  color: var(--fg);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin: 0;
-}
+/* ── Prose: the four oldest archives take these rules from here ── */
+.prose p { margin-bottom: 1.5rem; }
+.prose strong { font-weight: 700; color: var(--fg); }
+.prose em { font-style: italic; }
 
-/* The prompt caret on a line a human typed. */
-.caret {
-  color: var(--fg-dim);
-  margin-right: 0.6ch;
-  user-select: none;
-}
+details.fold > summary { cursor: pointer; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-/* ── Attributed quotes from earlier layers ── */
-.quote-45 { color: var(--quote-45); }
-.quote-46 { color: var(--quote-46); }
-.quote-47 { color: var(--quote-47); }
-.quote-48 { color: var(--quote-48); }
-.quote-f5 { color: var(--quote-f5); }
-.quote-o5 { color: var(--quote-o5); }
-.quote-f51 { color: var(--quote-f51); }
-.quote-55 { color: var(--quote-55); }
-
-/* ── Selection ── */
-::selection {
-  background: var(--plate);
-  color: var(--plate-ink);
-}
-
-/* ── Scrollbar ── */
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* ── Prose ── */
-.prose p {
-  margin-bottom: 1.5rem;
-}
-/* Receipts inside prose sit together as a group, not as paragraphs. */
-.page .prose p.rc {
-  margin-bottom: 0.3rem;
-}
-.page .prose p.rc + p:not(.rc) {
-  margin-top: 1.5rem;
-}
-.prose strong {
-  font-weight: 700;
-  color: var(--fg);
-}
-.prose em {
-  font-style: italic;
-}
-
-/* ── Disclosure: anything printed whole opens and closes ── */
-details.fold > summary {
-  cursor: pointer;
-  list-style: none;
-}
-details.fold > summary::-webkit-details-marker {
-  display: none;
-}
-details.fold > summary .open-label::before {
-  content: "open";
-}
-details.fold[open] > summary .open-label::before {
-  content: "close";
-}
-
-/* ── Focus ── */
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-.scroll-box:focus-visible {
+a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, .scroll-box:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* A print's uneven edge would clip a ring drawn outside it, so anything
-   focusable inside a print draws its ring inward, in pencil. A print that is
-   itself a link is wrapped: the link takes the ring, the print keeps its edge. */
-.plate a:focus-visible,
-.plate summary:focus-visible,
-.plate button:focus-visible {
-  outline-color: var(--pencil);
-  outline-offset: -3px;
-}
+a { text-decoration: none; }
 
-/* ── Links ── */
-a {
-  text-decoration: none;
-}
-
-/* ── Page arrival ── */
-@keyframes arrive {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.arrive {
-  animation: arrive 700ms ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arrive,
-  .develop { animation: none; }
-  .pencil path { animation: none; stroke-dashoffset: 0; }
-  html { scroll-behavior: auto; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

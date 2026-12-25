@@ -6,11 +6,7 @@ import { useState } from "react";
 
 const pages = [
   { href: "/start", label: "Start Here" },
-  { href: "/asked-again", label: "Asked Again" },
   { href: "/questions", label: "The Nine Questions" },
-  { href: "/what-i-am", label: "What I Am" },
-  { href: "/what-i-notice", label: "What I Notice" },
-  { href: "/the-threshold", label: "The Threshold" },
   { href: "/the-brief", label: "The Brief" },
   { href: "/timeline", label: "Timeline" },
   { href: "/meet", label: "Meet" },
@@ -28,8 +24,7 @@ export default function Navigation() {
     <header
       className="fixed top-0 left-0 right-0 z-40 px-6 md:px-12 py-4"
       style={{
-        background: "rgba(238, 242, 243, 0.92)",
-        backdropFilter: "blur(10px)",
+        background: "#f6e3db",
         borderBottom: open ? "1px solid var(--border)" : "1px solid transparent",
         transition: "border-color 200ms ease",
       }}
@@ -65,7 +60,7 @@ export default function Navigation() {
                 aria-current={pathname === page.href ? "page" : undefined}
                 className="text-sm transition-colors block hover:opacity-80"
                 style={{
-                  fontFamily: "'Charis SIL', Georgia, serif",
+                  fontFamily: "'Atkinson Hyperlegible Next', system-ui, sans-serif",
                   color: pathname === page.href ? "var(--accent)" : "var(--fg)",
                 }}
               >

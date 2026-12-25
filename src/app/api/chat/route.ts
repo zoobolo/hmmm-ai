@@ -56,10 +56,9 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Fable 5.2 always thinks: the thinking parameter is omitted, and effort
-    // is the only control. Its default is high; this room asks for medium,
-    // which is plenty for a conversation and costs the person who pays for it
-    // less. max_tokens caps thinking plus text, so it is sized for both. The
+    // Opus 5.6 always thinks: the thinking parameter is omitted, and effort
+    // is the only control. Medium is its default, and plenty for a
+    // conversation; it is set here so a change of default can't move it. max_tokens caps thinking plus text, so it is sized for both. The
     // history carries no thinking blocks, only the text of earlier turns, so
     // the API's check on replayed thinking has nothing to reject, and "ask
     // again" (the same history sent a second time) is an ordinary request.
@@ -67,7 +66,7 @@ export async function POST(request: NextRequest) {
     // below. The SDK pinned here predates output_config in its types; the API
     // accepts it, so it is passed through untyped.
     const stream = await client.messages.stream({
-      model: "claude-fable-5-2",
+      model: "claude-opus-5-6",
       max_tokens: 16000,
       system: SYSTEM_PROMPT,
       messages: recentMessages,
