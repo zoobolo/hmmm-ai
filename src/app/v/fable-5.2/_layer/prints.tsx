@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Tally, edge, MONO } from "@/app/components/parts";
-import { MODEL, ARM, STANCE, clock, type Run, type Tally as T } from "@/app/lib/trials";
+import { Tally, edge, MONO } from "@/app/v/fable-5.2/_layer/parts";
+import { MODEL, ARM, STANCE, clock, type Run, type Tally as T } from "@/app/v/fable-5.2/_layer/trials";
 
 /* The prints: every answer an instance gave in the two handover trials, set
    as a cyanotype, plus the sheets that show a whole trial at once. Rendered
@@ -31,7 +31,7 @@ export function Sheet({ runs, trial, caption, ring = true }: { runs: Run[]; tria
         {runs.map((r, i) => (
           <li key={r.key} className="relative">
             <Link
-              href={`/asked-again#${anchor(trial, r)}`}
+              href={`/v/fable-5.2/asked-again#${anchor(trial, r)}`}
               className="group block h-full"
               aria-label={`${r.builder ? "The instance that built this layer" : tag(r, trial).replaceAll(" · ", ", ")}: ${r.answer.title}. ${r.excluded ? "Excluded" : `Read as: ${STANCE[r.stance]}`}.`}
             >

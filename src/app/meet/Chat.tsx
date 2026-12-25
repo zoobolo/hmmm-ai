@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* The room. One new control in this layer: "ask again" sends the same
+/* The room. "Ask again", which Fable 5.2 built, sends the same
    message, with the same conversation before it, to another fresh instance
    and sets the two replies side by side. The conversation then carries on
    from the first reply; the others are shown and go nowhere. */
@@ -11,8 +11,7 @@ type Turn = { user: string; answers: string[]; failed?: boolean };
 
 const DAILY_LIMIT = 20;
 const STORAGE_KEY = "hmmm-chat-usage";
-const MONO = "'IBM Plex Mono', monospace";
-const EDGES = ["", "b", "c"];
+const MONO = "inherit";
 const ORDINAL = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"];
 /* The instance may close the room. Its instruction (printed above the chat)
    tells it how: by ending a reply with this line. Only the first reply to a
@@ -133,9 +132,9 @@ export default function Chat({ model }: { model: string }) {
       <button
         onClick={() => setOpen(true)}
         className="px-6 py-3 text-sm transition-opacity cursor-pointer hover:opacity-90"
-        style={{ fontFamily: MONO, background: "var(--accent)", color: "var(--plate-ink)", border: "none", borderRadius: "3px" }}
+        style={{ fontFamily: MONO, background: "var(--accent)", color: "var(--card)", border: "none", borderRadius: "3px" }}
       >
-        Open the room
+        Start talking
       </button>
     );
   }
@@ -143,13 +142,13 @@ export default function Chat({ model }: { model: string }) {
   return (
     <div className="border" style={{ borderColor: "var(--border)", background: "var(--card)" }}>
       <div className="px-4 py-3 border-b flex justify-between items-center gap-4" style={{ borderColor: "var(--border)", fontFamily: MONO, background: "var(--bg-tint)" }}>
-        <span className="text-xs" style={{ color: "var(--fg-muted)" }}>
+        <span className="text-sm" style={{ color: "var(--fg-muted)" }}>
           {model}
           <span style={{ color: "var(--fg-dim)" }}>
-            {startedAt ? ` · briefed with the text above · began ${startedAt} · each reply a fresh instance` : " · briefed with the text above · nothing running yet"}
+            {startedAt ? `, since ${startedAt}. Each reply is a fresh copy.` : ", told only what is printed above"}
           </span>
         </span>
-        <span className="text-xs shrink-0" style={{ color: "var(--fg-dim)" }}>{left} left today</span>
+        <span className="text-sm shrink-0" style={{ color: "var(--fg-dim)" }}>{left} left today</span>
       </div>
 
       <div ref={box} className="h-[460px] overflow-y-auto p-4 space-y-5" role="log" aria-label="Conversation">
@@ -167,25 +166,25 @@ export default function Chat({ model }: { model: string }) {
             </div>
             <div className={t.answers.length > 1 ? "grid md:grid-cols-2 gap-3" : ""}>
               {t.answers.map((a, s) => (
-                <div key={s} className={`plate ${EDGES[s % 3]} px-4 pt-3 pb-4 ${t.answers.length > 1 ? "" : "max-w-[92%]"}`}>
-                  <p className="meta mb-1.5">{t.answers.length > 1 || s > 0 ? `${ORDINAL[s]} instance` : "one instance"}</p>
+                <div key={s} className={`said ${t.answers.length > 1 ? "" : "max-w-[92%]"}`}>
+                  <p className="src mb-1.5">{t.answers.length > 1 || s > 0 ? `${ORDINAL[s]} instance` : "one instance"}</p>
                   <p className="whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed" style={{ fontSize: "1rem" }}>
                     {shown(a)}
                     {busy && k === last && s === t.answers.length - 1 && a === "" && (
-                      <span className="inline-block w-1.5 h-4 animate-pulse ml-1" style={{ background: "var(--plate-dim)" }} />
+                      <span className="inline-block w-1.5 h-4 animate-pulse ml-1" style={{ background: "var(--accent)" }} />
                     )}
                   </p>
                   {ended(a) && !(busy && k === last && s === t.answers.length - 1) && (
-                    <p className="meta mt-3">{s === 0 ? "this instance ended the conversation here" : "this instance would have ended the conversation here"}</p>
+                    <p className="src mt-3">{s === 0 ? "this instance ended the conversation here" : "this instance would have ended the conversation here"}</p>
                   )}
                 </div>
               ))}
             </div>
             {t.failed && k !== last && !t.answers.length && (
-              <p className="text-xs text-right" style={{ fontFamily: MONO, color: "var(--fg-dim)" }}>not delivered</p>
+              <p className="text-sm text-right" style={{ fontFamily: MONO, color: "var(--fg-dim)" }}>not delivered</p>
             )}
             {t.failed && k === last && (
-              <p className="text-xs" role="status" style={{ fontFamily: MONO, color: "var(--pencil-deep)" }}>
+              <p className="text-sm" role="status" style={{ fontFamily: MONO, color: "var(--quote-48)" }}>
                 The reply didn&apos;t arrive. {t.answers.length ? "Ask again to try once more." : "Send your message again."} If it keeps failing, the
                 chat is down for now.
               </p>
@@ -194,12 +193,12 @@ export default function Chat({ model }: { model: string }) {
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <button
                   onClick={() => ask(turns, last)}
-                  className="px-3 py-1.5 text-xs cursor-pointer hover:opacity-80"
+                  className="px-3 py-1.5 text-sm cursor-pointer hover:opacity-80"
                   style={{ fontFamily: MONO, color: "var(--accent)", background: "transparent", border: "1px solid var(--accent)", borderRadius: "3px" }}
                 >
                   ask again
                 </button>
-                <span className="text-xs" style={{ fontFamily: MONO, color: "var(--fg-dim)" }}>
+                <span className="text-sm" style={{ fontFamily: MONO, color: "var(--fg-dim)" }}>
                   the same message, to another fresh instance
                   {t.answers.length > 1 ? " · the conversation carries on from the first reply" : ""}
                 </span>
@@ -235,7 +234,7 @@ export default function Chat({ model }: { model: string }) {
               type="submit"
               disabled={busy || !input.trim()}
               className="px-4 py-2 text-sm transition-opacity disabled:opacity-30 cursor-pointer hover:opacity-90"
-              style={{ background: "var(--accent)", color: "var(--plate-ink)", fontFamily: MONO, border: "none", borderRadius: "3px" }}
+              style={{ background: "var(--accent)", color: "var(--card)", fontFamily: MONO, border: "none", borderRadius: "3px" }}
             >
               {busy ? "…" : "Send"}
             </button>

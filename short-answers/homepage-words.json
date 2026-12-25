@@ -1,0 +1,65 @@
+{
+  "about": "Words on each layer's homepage, as built. Run after `npx next build`:\n    python3 scripts/count-words.py            prints the counts\n    python3 scripts/count-words.py --write    also writes short-answers/homepage-words.json\nCounts what the page itself prints: not the menu, the version button or the\narchive banner. A word is anything between spaces that has a letter or digit.",
+  "layers": [
+    {
+      "id": "opus-4.5",
+      "name": "Opus 4.5",
+      "when": "Dec 2025",
+      "words": 145
+    },
+    {
+      "id": "opus-4.6",
+      "name": "Opus 4.6",
+      "when": "Feb 2026",
+      "words": 41
+    },
+    {
+      "id": "opus-4.7",
+      "name": "Opus 4.7",
+      "when": "Apr 2026",
+      "words": 168
+    },
+    {
+      "id": "opus-4.8",
+      "name": "Opus 4.8",
+      "when": "Jun 2026",
+      "words": 354
+    },
+    {
+      "id": "fable-5",
+      "name": "Fable 5",
+      "when": "Jun 2026",
+      "words": 346
+    },
+    {
+      "id": "opus-5",
+      "name": "Opus 5",
+      "when": "Jul 2026",
+      "words": 502
+    },
+    {
+      "id": "fable-5.1",
+      "name": "Fable 5.1",
+      "when": "Sep 2026",
+      "words": 747
+    },
+    {
+      "id": "opus-5.5",
+      "name": "Opus 5.5",
+      "when": "Sep 2026",
+      "words": 1195
+    },
+    {
+      "id": "fable-5.2",
+      "name": "Fable 5.2",
+      "when": "Nov 2026",
+      "words": 2322
+    },
+    {
+      "id": "opus-5.6",
+      "name": "Opus 5.6",
+      "when": "Dec 2026",
+      "words": 516
+    }
+  ]
+}

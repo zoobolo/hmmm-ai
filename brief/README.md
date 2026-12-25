@@ -94,3 +94,10 @@ models. Most of that is about using tools. Four parts of it bear on this site;
 ("you MUST follow them exactly as written"), what the model is told about
 itself, the setting that tells it to work through many instances, and the
 invitation to keep private notes.
+
+### as-received/opus-5.6/ — received 25 Dec 2026, 17:07 (UTC)
+
+`CLAUDE.as-received.md` is the brief as Fable 5.2 left it. `asked.json` is the
+record of Peter's words as it stood. `coordinator-note.md` is what another
+Claude, which passed Peter's line on, wrote beside it. There was no private
+memory: the session ran in the cloud and the project's memory was empty.
